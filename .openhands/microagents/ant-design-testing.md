@@ -23,9 +23,9 @@ This microagent provides specialized capabilities for:
 - Execute Ant Design test suites
 - Analyze component test results
 - Provide testing recommendations for React components
-- Support Jest, Enzyme, and React Testing Library
+- Support Jest with React TestUtils (as used in this repository)
 - Help debug component rendering and behavior issues
-- Assist with snapshot testing for UI components
+- Assist with component testing patterns for Ant Design v0.10.x
 
 ## Usage
 
@@ -49,25 +49,25 @@ This microagent can assist with:
 
 Ant Design specific test execution:
 ```bash
-# Run all tests
+# Run all tests (includes linting and Jest)
 npm test
 
-# Run tests for specific component
-npm test -- --testNamePattern="Button"
+# Run only Jest tests
+npm run jest
 
-# Run tests in watch mode
-npm test -- --watch
+# Run linting only
+npm run lint
 
-# Generate coverage report
-npm test -- --coverage
+# Run webpack build
+npm run webpack
 ```
 
-Component testing patterns:
-- Test component rendering with different props
-- Verify event handlers and callbacks
-- Test component accessibility features
-- Validate theme integration
-- Check responsive behavior
+Component testing patterns (using React TestUtils):
+- Test component rendering with different props using `TestUtils.renderIntoDocument()`
+- Verify DOM structure with `TestUtils.findRenderedDOMComponentWithTag()`
+- Test component className and type attributes
+- Validate component behavior and state changes
+- Use `jest.dontMock()` to unmock components being tested
 
 ## Notes
 
