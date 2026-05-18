@@ -41,31 +41,99 @@ $ npm install
 
 若安装缓慢报错，可尝试用 `cnpm` 或别的镜像源自行安装：`rm -rf node_modules && cnpm install`.
 
-### 3. 使用组件
+### 3. 使用组件（待办项目示例）
 
-编辑 `src/component/App.jsx`，用 React 的方式直接使用 Ant Design React 的组件。
+编辑 `src/component/App.jsx`，实现一个最小可用的待办项目（添加、切换完成状态、删除）。
 
 ```jsx
 import React from 'react';
-import { Datepicker, message } from 'antd';
+import { Button, Checkbox, Input, message } from 'antd';
 
 const App = React.createClass({
   getInitialState() {
     return {
-      date: ''
+      value: '',
+      todos: []
     };
   },
-  handleChange(value) {
-    message.info('您选择的日期是: ' + value.toString());
+  handleInputChange(e) {
     this.setState({
-      date: value
+      value: e.target.value
+    });
+  },
+  addTodo() {
+    const text = this.state.value.trim();
+    if (!text) {
+      message.warning('请输入待办内容');
+      return;
+    }
+    this.setState({
+      value: '',
+      todos: this.state.todos.concat({
+        id: Date.now(),
+        text,
+        done: false
+      })
+    });
+  },
+  toggleTodo(id) {
+    this.setState({
+      todos: this.state.todos.map((item) => {
+        if (item.id !== id) {
+          return item;
+        }
+        return {
+          ...item,
+          done: !item.done
+        };
+      })
+    });
+  },
+  removeTodo(id) {
+    this.setState({
+      todos: this.state.todos.filter((item) => item.id !== id)
     });
   },
   render() {
-    return <div style={{width: 400, margin: '100px auto'}}>
-      <Datepicker onSelect={this.handleChange} />
-      <div style={{marginTop: 20}}>当前日期：{this.state.date.toString()}</div>
-    </div>;
+    return (
+      <div style={{ width: 520, margin: '80px auto' }}>
+        <h3>待办项目</h3>
+        <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
+          <Input
+            value={this.state.value}
+            onChange={this.handleInputChange}
+            onPressEnter={this.addTodo}
+            placeholder="请输入待办事项"
+          />
+          <Button type="primary" onClick={this.addTodo}>添加</Button>
+        </div>
+
+        {this.state.todos.map((item) => (
+          <div
+            key={item.id}
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              padding: '8px 0',
+              borderBottom: '1px solid #f0f0f0'
+            }}
+          >
+            <Checkbox
+              checked={item.done}
+              onChange={() => this.toggleTodo(item.id)}
+            >
+              <span style={{ textDecoration: item.done ? 'line-through' : 'none' }}>
+                {item.text}
+              </span>
+            </Checkbox>
+            <Button type="ghost" size="small" onClick={() => this.removeTodo(item.id)}>
+              删除
+            </Button>
+          </div>
+        ))}
+      </div>
+    );
   }
 });
 
