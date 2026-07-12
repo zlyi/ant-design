@@ -61,6 +61,11 @@ const App = React.createClass({
       value: e.target.value
     });
   },
+  handleInputKeyDown(e) {
+    if (e.keyCode === 13) {
+      this.addTodo();
+    }
+  },
   addTodo() {
     const text = this.state.value.trim();
     if (!text) {
@@ -83,7 +88,8 @@ const App = React.createClass({
           return item;
         }
         return {
-          ...item,
+          id: item.id,
+          text: item.text,
           done: !item.done
         };
       })
@@ -98,23 +104,26 @@ const App = React.createClass({
     return (
       <div style={{ width: 520, margin: '80px auto' }}>
         <h3>待办项目</h3>
-        <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
+        <div style={{ marginBottom: 16 }}>
           <Input
             value={this.state.value}
             onChange={this.handleInputChange}
-            onPressEnter={this.addTodo}
+            onKeyDown={this.handleInputKeyDown}
             placeholder="请输入待办事项"
           />
-          <Button type="primary" onClick={this.addTodo}>添加</Button>
+          <Button
+            type="primary"
+            style={{ marginTop: 8 }}
+            onClick={this.addTodo}
+          >
+            添加
+          </Button>
         </div>
 
         {this.state.todos.map((item) => (
           <div
             key={item.id}
             style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
               padding: '8px 0',
               borderBottom: '1px solid #f0f0f0'
             }}
@@ -127,7 +136,12 @@ const App = React.createClass({
                 {item.text}
               </span>
             </Checkbox>
-            <Button type="ghost" size="small" onClick={() => this.removeTodo(item.id)}>
+            <Button
+              type="ghost"
+              size="small"
+              style={{ float: 'right' }}
+              onClick={() => this.removeTodo(item.id)}
+            >
               删除
             </Button>
           </div>
