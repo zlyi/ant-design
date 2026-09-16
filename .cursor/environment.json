@@ -1,0 +1,11 @@
+{
+  "name": "antd (React 0.14 / Node 4)",
+  "install": "bash .cursor/install.sh",
+  "terminals": [
+    {
+      "name": "docs-dev-server",
+      "command": "bash .cursor/dev.sh"
+    }
+  ],
+  "ports": [8000]
+}
